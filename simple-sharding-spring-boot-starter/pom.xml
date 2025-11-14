@@ -5,7 +5,7 @@
     <parent>
         <groupId>pers.avc.simple.shard</groupId>
         <artifactId>simple-sharding-starter</artifactId>
-        <version>1.0.0</version>
+        <version>${revision}</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
@@ -15,7 +15,7 @@
         <dependency>
             <groupId>pers.avc.simple.shard</groupId>
             <artifactId>simple-sharding-spring-boot-autoconfigure</artifactId>
-            <version>${sharding.version}</version>
+            <version>${revision}</version>
         </dependency>
     </dependencies>
 

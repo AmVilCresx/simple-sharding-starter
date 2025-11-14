@@ -1,10 +1,9 @@
 package pers.avc.simple.shard.configure.interceptor;
 
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.web.servlet.HandlerInterceptor;
 import pers.avc.simple.shard.configure.datasource.DynamicDataSourceContextHolder;
-
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
 
 /**
  * 请求进来时，重置数据源

@@ -11,29 +11,30 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>2.5.2</version>
+		<version>3.5.6</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 
 	<groupId>pers.avc.simple.shard</groupId>
 	<artifactId>simple-sharding-starter</artifactId>
-	<version>1.0.0</version>
+	<version>${revision}</version>
 
 	<name>simple-sharding-starter</name>
 	<description>Table Sharding</description>
 	<properties>
-		<java.version>1.8</java.version>
-		<sharding.version>1.0.0</sharding.version>
-		<compile.version>8</compile.version>
+		<java.version>17</java.version>
+		<compile.version>17</compile.version>
 		<maven-javadoc.version>3.4.1</maven-javadoc.version>
+		<revision>2.0.0.springboot3-SNAPSHOT</revision>
+		<hutool.version>6.0.0-M18</hutool.version>
 	</properties>
 
 	<dependencies>
 		<dependency>
-            <groupId>cn.hutool</groupId>
-            <artifactId>hutool-all</artifactId>
-            <version>5.7.5</version>
-        </dependency>
+			<groupId>org.dromara.hutool</groupId>
+			<artifactId>hutool-all</artifactId>
+			<version>${hutool.version}</version>
+		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>

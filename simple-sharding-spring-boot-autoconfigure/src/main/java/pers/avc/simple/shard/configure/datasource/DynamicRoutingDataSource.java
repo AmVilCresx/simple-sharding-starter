@@ -1,15 +1,14 @@
 package pers.avc.simple.shard.configure.datasource;
 
-import cn.hutool.cache.impl.LRUCache;
-import cn.hutool.json.JSONUtil;
-import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
+import org.dromara.hutool.core.cache.impl.LRUCache;
 import org.springframework.beans.BeanUtils;
 import org.springframework.context.event.EventListener;
 import org.springframework.jdbc.datasource.lookup.AbstractRoutingDataSource;
 import org.springframework.util.StringUtils;
+import pers.avc.simple.shard.configure.common.util.JSONUtils;
 import pers.avc.simple.shard.configure.config.DefaultDataSourceConfigProperties;
 import pers.avc.simple.shard.configure.datasource.event.RemoveDataSourceEvent;
 import pers.avc.simple.shard.configure.datasource.meta.DataSourceMetaProp;
@@ -81,7 +80,7 @@ public class DynamicRoutingDataSource extends AbstractRoutingDataSource {
     @EventListener(value = RemoveDataSourceEvent.class)
     public void removeDataSourceEventListener(RemoveDataSourceEvent dataSourceEvent) {
         if (Objects.isNull(dataSourceEvent) || !StringUtils.hasText(dataSourceEvent.getLookUpKey())) {
-            LOGGER.warn("移除数据源事件对象不合法:dataSourceEvent=" + JSONUtil.toJsonStr(dataSourceEvent));
+            LOGGER.warn("移除数据源事件对象不合法:dataSourceEvent=" + JSONUtils.toJsonStr(dataSourceEvent));
             return;
         }
         DATASOURCE_CACHE.remove(dataSourceEvent.getLookUpKey());

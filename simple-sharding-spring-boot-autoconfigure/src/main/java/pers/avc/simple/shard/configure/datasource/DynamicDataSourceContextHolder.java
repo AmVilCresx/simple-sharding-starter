@@ -1,7 +1,7 @@
 package pers.avc.simple.shard.configure.datasource;
 
-import cn.hutool.core.util.RandomUtil;
-import cn.hutool.extra.spring.SpringUtil;
+import pers.avc.simple.shard.configure.common.util.RandomUtils;
+import pers.avc.simple.shard.configure.common.util.SpringUtils;
 import pers.avc.simple.shard.configure.datasource.routing.DataSourceRoutingRuler;
 
 import java.util.Objects;
@@ -13,7 +13,7 @@ import java.util.Objects;
  */
 public class DynamicDataSourceContextHolder {
 
-    private static final String RANDOM_ROUTE_SUFFIX = RandomUtil.randomStringUpper(32);
+    private static final String RANDOM_ROUTE_SUFFIX = RandomUtils.randomStringUpper(32);
 
     private static final String DEFAULT_ROUTE_ID = "@DEFAULT_DB_SOURCE_" + RANDOM_ROUTE_SUFFIX;
 
@@ -28,7 +28,7 @@ public class DynamicDataSourceContextHolder {
             reset();
             return;
         }
-        DataSourceRoutingRuler routingRuler = SpringUtil.getApplicationContext().getBean(DataSourceRoutingRuler.class);
+        DataSourceRoutingRuler routingRuler = SpringUtils.getBean(DataSourceRoutingRuler.class);
         DATA_SOURCE_ROUTE_ID_HOLDER.set(routingRuler.rule(routerValue));
     }
 

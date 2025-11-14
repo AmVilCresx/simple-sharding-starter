@@ -1,12 +1,12 @@
 package pers.avc.simple.shard.sample;
 
-import cn.hutool.json.JSONUtil;
 import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.WebApplicationType;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.ConfigurableApplicationContext;
 import pers.avc.simple.shard.configure.annotation.EnableSimpleSharding;
+import pers.avc.simple.shard.configure.common.util.JSONUtils;
 import pers.avc.simple.shard.sample.mapper.ArtUserImproveMapper;
 import pers.avc.simple.shard.sample.model.ArtUserImprove;
 
@@ -26,6 +26,6 @@ public class SampleApplication {
                 .run(args);
         ArtUserImproveMapper userImproveMapper = applicationContext.getBean(ArtUserImproveMapper.class);
         ArtUserImprove userImprove = userImproveMapper.selectById(1L);
-        System.out.println(JSONUtil.toJsonStr(userImprove));
+        System.out.println(JSONUtils.toJsonStr(userImprove));
     }
 }

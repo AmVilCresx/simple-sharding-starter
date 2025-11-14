@@ -1,17 +1,14 @@
 package pers.avc.simple.shard.sample.controller;
 
-import cn.hutool.json.JSONUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
+import pers.avc.simple.shard.configure.common.util.JSONUtils;
 import pers.avc.simple.shard.configure.datasource.DynamicDataSourceOperator;
-import pers.avc.simple.shard.configure.datasource.annotation.CutoverDBParam;
-import pers.avc.simple.shard.configure.datasource.annotation.TargetDataSource;
 import pers.avc.simple.shard.configure.datasource.meta.DataSourceMetaProp;
 import pers.avc.simple.shard.sample.mapper.ArtUserImproveMapper;
 import pers.avc.simple.shard.sample.model.ArtUserImprove;
 
-import javax.sql.DataSource;
 import java.util.Objects;
 
 /**
@@ -40,7 +37,7 @@ public class TestController {
         //   DataSourceContextHolder.set(1+""); // 手动切数据源
         if (Objects.equals("select", flag)) {
             ArtUserImprove userImprove = artUserImproveMapper.selectById(1L);
-            return JSONUtil.toJsonStr(userImprove);
+            return JSONUtils.toJsonStr(userImprove);
         }
 
         if (Objects.equals("deleteAndInsert", flag)) {

@@ -5,14 +5,14 @@
     <parent>
         <artifactId>simple-sharding-starter</artifactId>
         <groupId>pers.avc.simple.shard</groupId>
-        <version>1.0.0</version>
+        <version>${revision}</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
     <artifactId>simple-sharding-spring-boot-autoconfigure</artifactId>
 
     <properties>
-        <mybatis-spring-boot.version>2.1.4</mybatis-spring-boot.version>
+        <mybatis-spring-boot.version>3.0.3</mybatis-spring-boot.version>
         <jsqlparser.version>4.7</jsqlparser.version>
     </properties>
 
@@ -39,9 +39,9 @@
         </dependency>
 
         <dependency>
-            <groupId>mysql</groupId>
-            <artifactId>mysql-connector-java</artifactId>
-            <scope>runtime</scope>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <version>8.3.0</version>
         </dependency>
 
         <dependency>

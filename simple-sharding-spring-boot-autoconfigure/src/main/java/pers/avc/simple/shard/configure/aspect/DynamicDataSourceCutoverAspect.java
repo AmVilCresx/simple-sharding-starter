@@ -1,6 +1,5 @@
 package pers.avc.simple.shard.configure.aspect;
 
-import cn.hutool.core.util.ArrayUtil;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
@@ -9,6 +8,7 @@ import org.aspectj.lang.reflect.MethodSignature;
 import org.springframework.util.ClassUtils;
 import org.springframework.util.ObjectUtils;
 import org.springframework.util.StringUtils;
+import pers.avc.simple.shard.configure.common.util.ArrayUtils;
 import pers.avc.simple.shard.configure.datasource.DynamicDataSourceContextHolder;
 import pers.avc.simple.shard.configure.datasource.annotation.CutoverDBParam;
 import pers.avc.simple.shard.configure.datasource.annotation.TargetDataSource;
@@ -45,7 +45,7 @@ public class DynamicDataSourceCutoverAspect {
             return joinPoint.proceed();
         }
 
-        if (ArrayUtil.isEmpty(args)) {
+        if (ArrayUtils.isEmpty(args)) {
             throw new IllegalArgumentException("切库方法在非默认库情况下，参数不可为空");
         }
 

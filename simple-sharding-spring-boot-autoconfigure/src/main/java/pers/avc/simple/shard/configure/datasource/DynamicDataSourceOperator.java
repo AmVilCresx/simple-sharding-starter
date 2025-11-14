@@ -1,13 +1,13 @@
 package pers.avc.simple.shard.configure.datasource;
 
-import cn.hutool.extra.spring.SpringUtil;
-import cn.hutool.json.JSONUtil;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.springframework.lang.Nullable;
 import org.springframework.util.CollectionUtils;
+import pers.avc.simple.shard.configure.common.util.JSONUtils;
+import pers.avc.simple.shard.configure.common.util.SpringUtils;
 import pers.avc.simple.shard.configure.datasource.event.RemoveDataSourceEvent;
 import pers.avc.simple.shard.configure.datasource.meta.DataSourceMetaProp;
 import pers.avc.simple.shard.configure.datasource.routing.DataSourceRoutingRuler;
@@ -53,7 +53,7 @@ public class DynamicDataSourceOperator {
 
     public void addOne(DataSourceMetaProp metaProp) {
         try {
-            LOGGER.info("单个添加动态数据源：" + JSONUtil.toJsonStr(metaProp));
+            LOGGER.info("单个添加动态数据源：" + JSONUtils.toJsonStr(metaProp));
             String sKey = dataSourceRoutingRuler.rule(metaProp.getUnionKey());
             Map<String, DataSourceMetaProp> ds = new HashMap<>();
             ds.put(sKey, metaProp);
@@ -70,7 +70,7 @@ public class DynamicDataSourceOperator {
         try {
             String sKey = dataSourceRoutingRuler.rule(baseRouter);
             // 发送事件，通知 LRU 移除该数据源
-            SpringUtil.getApplicationContext().publishEvent(new RemoveDataSourceEvent(sKey));
+            SpringUtils.publishEvent(new RemoveDataSourceEvent(sKey));
             return dataSourceStorage.remove(sKey);
         } catch (Exception e) {
             LOGGER.error("移除动态数据源:", e);

@@ -1,7 +1,4 @@
 package pers.avc.simple.shard.configure.mybatis.interceptor;
-
-import cn.hutool.core.util.ArrayUtil;
-import cn.hutool.core.util.ReflectUtil;
 import net.sf.jsqlparser.JSQLParserException;
 import net.sf.jsqlparser.parser.CCJSqlParserUtil;
 import net.sf.jsqlparser.statement.Statement;
@@ -16,6 +13,8 @@ import org.apache.ibatis.plugin.*;
 import org.apache.ibatis.session.ResultHandler;
 import org.apache.ibatis.session.RowBounds;
 import org.springframework.util.StringUtils;
+import pers.avc.simple.shard.configure.common.util.ArrayUtils;
+import pers.avc.simple.shard.configure.common.util.ConstructorUtils;
 import pers.avc.simple.shard.configure.datasource.TableNameReplacer;
 import pers.avc.simple.shard.configure.mybatis.annotation.TableShard;
 import pers.avc.simple.shard.configure.mybatis.interceptor.strategy.ITableShardStrategy;
@@ -80,12 +79,12 @@ public class TableShardInterceptor implements Interceptor {
         }
 
         String[] tableNames = tableShardAnno.tableNames();
-        if (ArrayUtil.isEmpty(tableNames)) {
+        if (ArrayUtils.isEmpty(tableNames)) {
             LOGGER.debug("分表的 tableNames 为空， 不再进行后续分表操作...");
             return null;
         }
 
-        ITableShardStrategy shardStrategy = ReflectUtil.newInstance(shardStrategyClass);
+        ITableShardStrategy shardStrategy = ConstructorUtils.newInstance(shardStrategyClass);
         BoundSql boundSql = mappedStatement.getSqlSource().getBoundSql(invocation.getArgs()[1]);
         // 原Sql
         String sqlStr = boundSql.getSql();

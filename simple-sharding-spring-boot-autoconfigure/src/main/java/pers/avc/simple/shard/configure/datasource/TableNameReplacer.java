@@ -1,6 +1,5 @@
 package pers.avc.simple.shard.configure.datasource;
 
-import cn.hutool.core.collection.CollUtil;
 import net.sf.jsqlparser.expression.Alias;
 import net.sf.jsqlparser.expression.Expression;
 import net.sf.jsqlparser.expression.OracleHint;
@@ -15,6 +14,7 @@ import net.sf.jsqlparser.statement.select.SelectItem;
 import net.sf.jsqlparser.statement.truncate.Truncate;
 import net.sf.jsqlparser.statement.update.Update;
 import net.sf.jsqlparser.util.TablesNamesFinder;
+import pers.avc.simple.shard.configure.common.util.CollectionUtils;
 
 import java.util.*;
 
@@ -64,7 +64,7 @@ public class TableNameReplacer extends TablesNamesFinder {
     public Set<String> getTables(Statement statement) {
         this.init();
         statement.accept(this);
-        if (CollUtil.isEmpty(this.tables)) {
+        if (CollectionUtils.isEmpty(this.tables)) {
             return new HashSet<>();
         }
         return new HashSet<>(this.tables);
@@ -125,7 +125,7 @@ public class TableNameReplacer extends TablesNamesFinder {
         updateTable.setName(replaceNameMappings.getOrDefault(name, name));
         update.setTable(updateTable);
         List<Join> joins = update.getJoins();
-        if (CollUtil.isNotEmpty(joins)) {
+        if (CollectionUtils.isNotEmpty(joins)) {
             for (Join join : joins) {
                 Table fromItem = (Table)join.getFromItem();
                 String joinName = fromItem.getName();
@@ -150,7 +150,7 @@ public class TableNameReplacer extends TablesNamesFinder {
         deleteTable.setName(replaceNameMappings.getOrDefault(delTableName, delTableName));
 
         List<Join> joins = delete.getJoins();
-        if (CollUtil.isNotEmpty(joins)) {
+        if (CollectionUtils.isNotEmpty(joins)) {
             for (Join join : joins) {
                 Table fromItem = (Table)join.getFromItem();
                 String joinName = fromItem.getName();
