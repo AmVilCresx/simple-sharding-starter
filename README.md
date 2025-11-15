@@ -1,19 +1,18 @@
-# simple-sharding-starter
->  结合spring boot实现多**MySQL**数据源【理论上无个数限制】动态切换，利用Mybatis实现轻量级分表。依赖于Spring环境，可运行于`非Reactive` 环境。
+# 🌠 MySQL 数据源动态切换、Mybatis实现轻量级分库分表
 
-## 0. 环境版本说明
+-----------------------------------------------------------------------------------------------------------------------
 
-> * JDK 版本： `1.8`
-> * Spring boot 版本：`2.4.1`
-> * Mybatis 版本：`3.5.6`
+>  结合spring boot3实现多**MySQL**数据源【理论上无个数限制】动态切换，利用Mybatis实现轻量级分表。依赖于Spring环境，可运行于`非Reactive` 环境。
 
-## 1. 主要特性
+![Static Badge](https://img.shields.io/badge/java-17-orangle?style=flat) ![Static Badge](https://img.shields.io/badge/spring%20boot-3.5.6-FF9F4C?style=flat) ![Static Badge](https://img.shields.io/badge/mybatis-3.5.14-8A2BE2?style=flat) ![Static Badge](https://img.shields.io/badge/MySQL-5.7%2B-blue?style=flat) 
+
+## 1. 🛕主要特性
 
 > * 支持自定义数据源路由规则
 > * 支持自定义分表策略
 > * 提供注解使用方式，实现灵活快捷开发
 
-## 2. 使用方式
+## 2. 📌使用方式
 
 * **打包后引入Maven依赖**
 
@@ -21,7 +20,7 @@
 <dependency>
     <groupId>pers.avc.simple.shard</groupId>
     <artifactId>simple-sharding-spring-boot-starter</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>${lasted}</version>
 </dependency>
 ```
 
@@ -31,7 +30,7 @@
 
   ![image-20210813152820628](https://i.loli.net/2021/08/13/RKdeMPSmXr3gnsf.png)
 
-  > 注意： **如果没有激活自动装配，则需要使用 `spring.datasource.xxx` 的配置方式配置数据源，如果激活了，则只需要根据下面的方式配置默认数据源即可，无需再做额外配置**。
+  > 🚨注意： **如果没有激活自动装配，则需要使用 `spring.datasource.xxx` 的配置方式配置数据源，如果激活了，则只需要根据下面的方式配置默认数据源即可，无需再做额外配置**。
 
 - **配置默认数据源**
 
@@ -75,7 +74,7 @@
 
     > **PS： 注意切换不生效的场景，如目标方法内部调用，没有使用代理对象，此时不会触发AOP**
 
-## 3. 核心接口/类说明
+## 3. 🎰核心接口/类说明
 
 | 核心接口                         | 说明                                                         | 栗子🌰                                 |
 | -------------------------------- | ------------------------------------------------------------ | ------------------------------------- |
@@ -87,6 +86,6 @@
 | `ITableShardStrategy`            | 用于自定义分表策略                                           | `DayTableShardStrategy`               |
 | `TableShardInterceptor`          | 实现了mybatis 拦截器，用于拦截并根据分表策略改写目标SQL      |                                       |
 
-## 4. 其他
+## 4. 🔗其他
 
 * 参考链接：[mybatis-sharding](https://github.com/bytearch/mybatis-sharding/blob/master/src/main/java/com/bytearch/mybatis/sharding/plugin/ShardingInterceptor.java)
